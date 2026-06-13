@@ -30,30 +30,30 @@ function Register() {
   };
 
   return (
-    <div className="flex min-h-screen overflow-hidden bg-white font-sans">
+    <div className="flex min-h-screen overflow-hidden font-sans bg-white">
       {/* Left Side: Visual Anchor */}
-      <div className="hidden lg:flex lg:w-1/2 relative">
+      <div className="relative hidden lg:flex lg:w-1/2">
         <img 
           alt="Padel Action" 
-          className="absolute inset-0 w-full h-full object-cover object-center" 
+          className="absolute inset-0 object-cover object-center w-full h-full" 
           src={heroImg}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
         <div className="absolute bottom-12 left-12 right-12">
-          <div className="bg-white/30 backdrop-blur-xl p-8 rounded-2xl border border-white/20 shadow-2xl">
+          <div className="p-8 border shadow-2xl bg-white/30 backdrop-blur-xl rounded-2xl border-white/20">
             {/* 2. Perbaikan typo: text-3xl */}
-            <h1 className="text-3xl font-bold text-white mb-2">Bergabung Bersama Kami.</h1>
-            <p className="text-lg text-white/90">Daftarkan diri Anda dan mulai petualangan padel Anda bersama PadelPro.</p>
+            <h1 className="mb-2 text-3xl font-bold text-white">Bergabung Bersama Kami.</h1>
+            <p className="text-lg text-white/90">Daftarkan diri Anda dan mulai petualangan padel Anda bersama PadelKalcer.</p>
           </div>
         </div>
       </div>
 
       {/* Right Side: Register Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-gradient-to-br from-green-50 to-white">
+      <div className="flex items-center justify-center w-full p-8 lg:w-1/2 bg-gradient-to-br from-green-50 to-white">
         <div className="w-full max-w-[480px]">
           <div className="mb-10 text-center lg:text-left">
-            <span className="text-2xl font-extrabold text-[#006c49] mb-2 block">PadelPro</span>
-            <h2 className="text-3xl font-bold text-gray-900 mb-2">Buat Akun Baru</h2>
+            <span className="text-2xl font-extrabold text-[#006c49] mb-2 block">PadelKalcer</span>
+            <h2 className="mb-2 text-3xl font-bold text-gray-900">Buat Akun Baru</h2>
             <p className="text-gray-500">Silakan lengkapi data diri Anda untuk memulai.</p>
           </div>
 
@@ -109,15 +109,15 @@ function Register() {
           <div className="mt-8">
             <div className="relative flex items-center mb-6">
               <div className="flex-grow border-t border-gray-200"></div>
-              <span className="flex-shrink mx-4 text-gray-500 text-sm">Atau daftar dengan</span>
+              <span className="flex-shrink mx-4 text-sm text-gray-500">Atau daftar dengan</span>
               <div className="flex-grow border-t border-gray-200"></div>
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <button className="flex items-center justify-center gap-2 px-4 py-3 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 shadow-sm transition">
+              <button className="flex items-center justify-center gap-2 px-4 py-3 transition bg-white border border-gray-200 shadow-sm rounded-xl hover:bg-gray-50">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" className="w-5 h-5" alt="Google" />
                 <span className="font-semibold text-gray-700">Google</span>
               </button>
-              <button className="flex items-center justify-center gap-2 px-4 py-3 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 shadow-sm transition">
+              <button className="flex items-center justify-center gap-2 px-4 py-3 transition bg-white border border-gray-200 shadow-sm rounded-xl hover:bg-gray-50">
                 <Apple size={20} className="text-black" />
                 <span className="font-semibold text-gray-700">Apple</span>
               </button>

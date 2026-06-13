@@ -1,61 +1,80 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import api from '../api/axios';
-import { Mail, Lock, } from 'lucide-react';
+import { Mail, Lock, Apple } from 'lucide-react'; 
 import heroImg from '../assets/padelll.jpg';
 
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const navigate = useNavigate();
 
- const handleLogin = async (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const response = await api.post('/login', { email, password });
+      // 1. Bersihkan session/localStorage lama secara total sebelum menulis data baru
+      localStorage.clear(); 
+
+      const response = await api.post('/login', { 
+        email, 
+        password 
+      });
       
-      // Simpan data user ke localStorage
+      // 2. Simpan token dan role secara mandiri
+      localStorage.setItem('token', response.data.token);
+      localStorage.setItem('role', response.data.user.role);
+      
+      // 3. KUNCI PERBAIKAN: Simpan seluruh object user ke localStorage dalam bentuk string JSON
+      // Ini dilakukan agar Navbar.jsx kamu bisa membaca `user.name` dengan lancar dan akurat!
       localStorage.setItem('user', JSON.stringify(response.data.user));
-      
-      // Pindahkan ke halaman userpage setelah login sukses
-      navigate('/userpage'); 
-      
-      // Reload agar Navbar mendeteksi perubahan data di localStorage
-      window.location.reload(); 
-    } catch (err) {
-      console.error(err);
-      alert(err.response?.data?.message || 'Login Gagal: Cek kembali email dan password Anda');
+
+      const userRole = response.data.user.role;
+
+      // 4. PENGALIHAN AMAN: Gunakan window.location.href khusus saat transisi auth (Login/Logout)
+      // Cara ini menjamin seluruh komponen React (termasuk Navbar) meriset ulang state lamanya 
+      // dan membaca ulang localStorage yang baru dari kondisi kosong.
+      if (userRole === 'admin_web' || userRole === 'admin_cs') {
+        alert('Login Berhasil! Selamat datang di Panel Admin.');
+        window.location.href = '/admin/dashboard';
+      } else {
+        alert('Login Berhasil! Selamat datang di PadelKalcer.');
+        window.location.href = '/userpage';
+      }
+
+    } catch (error) {
+      console.log(error.response?.data);
+      alert(error.response?.data?.message || 'Email atau password salah.');
     }
   };
 
   return (
-    <div className="flex min-h-screen overflow-hidden bg-white font-sans">
+    <div className="flex min-h-screen overflow-hidden font-sans bg-white">
       {/* Left Side: Visual Anchor */}
-      <div className="hidden lg:flex lg:w-1/2 relative">
+      <div className="relative hidden lg:flex lg:w-1/2">
         <img 
           alt="Padel Action" 
-          className="absolute inset-0 w-full h-full object-cover object-center" 
+          className="absolute inset-0 object-cover object-center w-full h-full" 
           src={heroImg}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
         <div className="absolute bottom-12 left-12 right-12">
-          <div className="bg-white/30 backdrop-blur-xl p-8 rounded-2xl border border-white/20 shadow-2xl">
-            <h1 className="text-3xl font-bold text-white mb-2">Dominasi Lapangan.</h1>
-            <p className="text-lg text-white/90">Bergabunglah dengan komunitas padel eksklusif dan tingkatkan permainan Anda hari ini.</p>
+          <div className="p-8 border shadow-2xl bg-white/30 backdrop-blur-xl rounded-2xl border-white/20">
+            <h1 className="mb-2 text-3xl font-bold text-white">Bergabung Bersama Kami.</h1>
+            <p className="text-lg text-white/90">Daftarkan diri Anda dan mulai petualangan padel Anda bersama PadelKalcer.</p>
           </div>
         </div>
       </div>
 
       {/* Right Side: Login Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-gradient-to-br from-green-50 to-white">
+      <div className="flex items-center justify-center w-full p-8 lg:w-1/2 bg-gradient-to-br from-green-50 to-white">
         <div className="w-full max-w-[480px]">
           <div className="mb-10 text-center lg:text-left">
-            <span className="text-2xl font-extrabold text-[#006c49] mb-2 block">PadelPro</span>
-            <h2 className="text-3xl font-bold text-gray-900 mb-2">Selamat Datang Kembali</h2>
-            <p className="text-gray-500">Silakan masuk ke akun Anda untuk melanjutkan pemesanan lapangan.</p>
+            <span className="text-2xl font-extrabold text-[#006c49] mb-2 block">PadelKalcer</span>
+            <h2 className="mb-2 text-3xl font-bold text-gray-900">Masuk ke Akun</h2>
+            <p className="text-gray-500">Silakan masukkan email dan kata sandi Anda.</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-6">
+            {/* Input Alamat Email */}
             <div className="space-y-2">
               <label className="block text-sm font-semibold text-gray-700">Alamat Email</label>
               <div className="relative">
@@ -70,11 +89,9 @@ function Login() {
               </div>
             </div>
 
+            {/* Input Kata Sandi */}
             <div className="space-y-2">
-              <div className="flex justify-between items-center">
-                <label className="block text-sm font-semibold text-gray-700">Kata Sandi</label>
-                <a href="#" className="text-sm text-[#006c49] hover:underline font-semibold">Lupa Kata Sandi?</a>
-              </div>
+              <label className="block text-sm font-semibold text-gray-700">Kata Sandi</label>
               <div className="relative">
                 <Lock className="absolute left-4 top-3.5 text-gray-400" size={20} />
                 <input 
@@ -87,13 +104,34 @@ function Login() {
               </div>
             </div>
 
+            {/* Button Submit */}
             <button type="submit" className="w-full bg-[#006c49] hover:bg-[#005236] text-white font-bold py-4 rounded-xl shadow-lg transition-all active:scale-[0.98]">
-              Masuk
+              Masuk Sekarang
             </button>
           </form>
 
+          {/* Social Logins */}
+          <div className="mt-8">
+            <div className="relative flex items-center mb-6">
+              <div className="flex-grow border-t border-gray-200"></div>
+              <span className="flex-shrink mx-4 text-sm text-gray-500">Atau masuk dengan</span>
+              <div className="flex-grow border-t border-gray-200"></div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <button className="flex items-center justify-center gap-2 px-4 py-3 transition bg-white border border-gray-200 shadow-sm rounded-xl hover:bg-gray-50">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" className="w-5 h-5" alt="Google" />
+                <span className="font-semibold text-gray-700">Google</span>
+              </button>
+              <button className="flex items-center justify-center gap-2 px-4 py-3 transition bg-white border border-gray-200 shadow-sm rounded-xl hover:bg-gray-50">
+                <Apple size={20} className="text-black" />
+                <span className="font-semibold text-gray-700">Apple</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Tautan balik ke Registrasi */}
           <p className="mt-8 text-center text-gray-600">
-            Belum punya akun? <Link to="/register" className="text-[#006c49] font-bold hover:underline">Daftar Sekarang</Link>
+            Belum punya akun? <Link to="/register" className="text-[#006c49] font-bold hover:underline">Daftar di sini</Link>
           </p>
         </div>
       </div>

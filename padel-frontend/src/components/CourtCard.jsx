@@ -1,21 +1,42 @@
-const CourtCard = ({ name, location, price, rating, image }) => (
-  <div className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition-all">
-    <img src={image} alt={name} className="w-full h-48 object-cover" />
-    <div className="p-6">
-      <div className="flex justify-between items-center mb-2">
-        <h3 className="font-bold text-lg">{name}</h3>
-        <span className="text-sm font-bold bg-yellow-50 text-yellow-600 px-2 py-1 rounded">★ {rating}</span>
-      </div>
-      <p className="text-gray-500 text-sm mb-4">{location}</p>
-      <div className="pt-4 border-t border-gray-100 flex justify-between items-center">
-        <div>
-          <span className="text-xs text-gray-400 block">Harga / Jam</span>
-          <span className="font-bold text-[#006c49]">Rp {price}</span>
+const CourtCard = ({ name, location, price, rating, image, id, buttonText = "Booking Sekarang", onClick }) => {
+  
+  // Fungsi default jika tidak ada onClick kustom yang dikirim dari luar
+  const handleDefaultClick = () => {
+    if (onClick) {
+      onClick(); // Menjalankan fungsi kustom jika ada
+    } else {
+      // Diubah ke /booking/ agar langsung mengarah ke bookingpage bawaan Anda
+      window.location.href = `/booking/${id || ''}`; 
+    }
+  };
+
+  return (
+    <div className="overflow-hidden bg-white border border-gray-100 shadow-lg rounded-2xl">
+      <img src={image} alt={name} className="object-cover w-full h-48" />
+      <div className="p-5">
+        <div className="flex items-start justify-between mb-2">
+          <h3 className="text-lg font-bold text-gray-950">{name}</h3>
+          <span className="text-sm bg-amber-50 text-amber-600 px-2 py-0.5 rounded-lg font-semibold">
+            ⭐ {rating}
+          </span>
         </div>
-        <button className="bg-[#006c49] text-white px-4 py-2 rounded-lg text-sm font-bold">Booking</button>
+        <p className="mb-4 text-sm text-gray-500">{location}</p>
+        <div className="flex items-center justify-between pt-3 border-t border-gray-50">
+          <div>
+            <span className="block text-xs text-gray-400">Harga / Jam</span>
+            <span className="font-bold text-[#006c49]">Rp {price}</span>
+          </div>
+          
+          <button 
+            onClick={handleDefaultClick}
+            className="px-4 py-2 text-sm font-bold text-white transition bg-blue-600 rounded-lg cursor-pointer hover:bg-blue-700"
+          >
+            {buttonText}
+          </button>
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 export default CourtCard;

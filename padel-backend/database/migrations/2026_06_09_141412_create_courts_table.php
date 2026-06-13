@@ -10,15 +10,22 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('courts', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->decimal('price_per_hour', 10, 2);
-            $table->string('status'); // Contoh: 'available', 'booked'
-            $table->timestamps();
-        });
-    }
+{
+    // Pastikan di sini menggunakan Schema, bukan Route!
+    Schema::create('courts', function (Blueprint $table) {
+        $table->id();
+        $table->string('nama');
+        $table->text('alamat');
+        $table->decimal('lat', 10, 8);
+        $table->decimal('lng', 11, 8);
+        $table->json('fasilitas');
+        $table->string('rating')->default('0');
+        $table->string('harga');
+        $table->string('lapangan');
+        $table->string('jam');
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.

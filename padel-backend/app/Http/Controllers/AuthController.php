@@ -15,7 +15,6 @@ class AuthController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
-            // Hapus '|confirmed' dari sini
             'password' => 'required|string|min:8',
         ]);
 
@@ -23,13 +22,13 @@ class AuthController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role' => 'customer',
+            'role' => 'customer', // Default pendaftaran otomatis menjadi customer
         ]);
 
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
-            'access_token' => $token,
+            'token' => $token, // <-- DIUBAH menjadi 'token' agar sinkron dengan React
             'token_type' => 'Bearer',
             'user' => $user
         ], 201);
@@ -54,7 +53,7 @@ class AuthController extends Controller
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
-            'access_token' => $token,
+            'token' => $token, // <-- DIUBAH menjadi 'token' agar sinkron dengan response.data.token di React
             'token_type' => 'Bearer',
             'user' => $user
         ]);
@@ -63,6 +62,7 @@ class AuthController extends Controller
     // Fungsi untuk Logout
     public function logout(Request $request)
     {
+        // Menghapus token yang sedang digunakan saat ini
         $request->user()->currentAccessToken()->delete();
 
         return response()->json([
